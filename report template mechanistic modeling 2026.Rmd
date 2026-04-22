@@ -1,0 +1,96 @@
+---
+title: ""
+output: word_document
+bibliography: references.bib
+---
+
+![](https://psyfako.org/wp-content/uploads/Logo_Bonn.png){width=100px}
+
+::: {custom-style="Title"}
+Your Report Title Here
+:::
+
+::: {custom-style="Author"}
+Your Name Here
+:::
+
+::: {custom-style="Date"}
+`r Sys.Date()`
+:::
+
+
+## Abstract
+write the abstract here.
+
+
+## 1. Introduction
+write the intro  here. 
+<!-- Example of inserting refs -->
+My subject is awesome [@doe2020; @doe_doe2020]!
+
+<!-- skip a line to start a new one -->
+new line
+
+
+## 2. Methods
+
+<!-- Example of inserting refs -->
+
+ This method is widely used [@doe2020].
+
+### 2.1 Study Design
+Describe overall methodology.
+
+### 2.2 Causal Diagram
+describe your causal diagram here.
+
+<!-- you can insert figures save din the same directory -->
+![Your causal diagram legend here](causal_diagram.png)
+
+### 2.3 Flow Chart
+describe your flow chart here.
+
+<!-- you can insert figures save din the same directory -->
+![Your flow chart legend here](flow_chart.png) {width=5in height=3in}
+
+### 2.4 Parameters and Scenarios (example of table)
+
+| Parameter | Description | Value | Scenario |
+|----------|------------|-------|----------|
+| r        | Growth rate | 0.1   | Baseline |
+| β        | Decay rate  | 0.05  | Scenario A |
+
+
+
+## 3. Results
+ write your results here
+
+
+![](results.png)
+
+<!-- or you can run chuncks of code inside the Rmd file -->
+## Landscape Plot
+
+```{r landscape-plot, echo=FALSE, fig.width=6, fig.height=4, dpi=300, fig.cap="Random landscape  generated from a Bernoulli process (p = 0.5)."}
+
+#enter your code here
+xdim = 100
+ydim = 100
+
+landscape = matrix(0, nrow = ydim, ncol = xdim)
+
+for (i in 1:ydim) {
+  for (j in 1:xdim) {
+    landscape[i, j] = rbinom(1, 1, 0.5)
+  }
+}
+
+image(landscape)
+```
+
+
+
+## 4. Discussion
+ write your discussion here. 
+
+## 5. References
